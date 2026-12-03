@@ -26,6 +26,7 @@ public:
 
     static bool install(KernelPatcher &patcher, size_t kextId,
                         mach_vm_address_t address, size_t size);
+    static bool installVtable(IOService *engine);
 
     static void setManager(DspAudioEngineManager *m);
     static DspAudioEngineManager *manager() { return currentManager; }

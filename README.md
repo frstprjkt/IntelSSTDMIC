@@ -187,7 +187,12 @@ Schema (`Layouts.plist`):
 | `AppleHDAEngineInput::performFormatChange` | Native call, then refresh HDA geometry/resampler step. |
 
 All hooks are static trampolines. Missing lifecycle symbols only disable that event; the data hook
-still installs.
+still installs. When `SimpleHDA` loads `AppleHDA` in memory and Lilu `solveSymbol` /
+`routeMultiple` fails, `HookManager` falls back to polling `gIOServicePlane` (up to 180 s) and
+patching the `IOAudioEngine` vtable directly (`installVtable`), while
+`IntelDspAudioEngine::isInternalMicEngine()` matches `DevShortNameIMic`, generic/localized
+descriptions (`Built-in Microphone`, `Built-in Input`, `Microfone Integrado`), or
+`IOAudioEngineDeviceDescription["num-internal-mics"] > 0`.
 
 ## Diagnostics
 

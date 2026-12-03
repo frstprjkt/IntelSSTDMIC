@@ -127,8 +127,16 @@ bool IntelDspAudioEngine::ownsEngine(IOService *self) const {
 bool IntelDspAudioEngine::isInternalMicEngine(IOService *self) const {
     if (!self) return false;
     OSString *desc = OSDynamicCast(OSString, self->getProperty("IOAudioEngineDescription"));
-    return desc && (desc->isEqualTo("DevShortNameIMic") || desc->isEqualTo("Built-in Microphone") ||
-                    desc->isEqualTo("Built-in Input"));
+    if (desc && (desc->isEqualTo("DevShortNameIMic") || desc->isEqualTo("Built-in Microphone") ||
+                 desc->isEqualTo("Built-in Input") || desc->isEqualTo("Microfone Integrado"))) {
+        return true;
+    }
+    OSDictionary *devDesc = OSDynamicCast(OSDictionary, self->getProperty("IOAudioEngineDeviceDescription"));
+    if (devDesc) {
+        OSNumber *mics = OSDynamicCast(OSNumber, devDesc->getObject("num-internal-mics"));
+        if (mics && mics->unsigned32BitValue() > 0) return true;
+    }
+    return false;
 }
 
 bool IntelDspAudioEngine::isAlive() const {

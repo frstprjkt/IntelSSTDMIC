@@ -219,7 +219,7 @@ The Manager calls `handleDeviceEvent` synchronously by default. The workloop, ev
 `-sstdmicasync` fallback are retained: with that boot argument the same events are posted to the
 workloop instead.
 
-Only `DevShortNameIMic` engines are processed. `convertInputSamples` checks the cached
+Only `DevShortNameIMic` (or generic/localized internal mic descriptions such as `Built-in Microphone`, `Built-in Input`, `Microfone Integrado`, or `IOAudioEngineDeviceDescription["num-internal-mics"] > 0`) engines are processed. `convertInputSamples` checks the cached
 `AppleHDAStream` pointers; anything else goes to the original converter.
 
 ### 5.3 Fill path
